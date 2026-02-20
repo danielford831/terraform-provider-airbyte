@@ -1011,6 +1011,7 @@ type FormatUnionType string
 const (
 	FormatUnionTypeAvroFormat                 FormatUnionType = "Avro Format"
 	FormatUnionTypeCSVFormat                  FormatUnionType = "CSV Format"
+	FormatUnionTypeExcelFormat                FormatUnionType = "Excel Format"
 	FormatUnionTypeJsonlFormat                FormatUnionType = "Jsonl Format"
 	FormatUnionTypeParquetFormat              FormatUnionType = "Parquet Format"
 	FormatUnionTypeUnstructuredDocumentFormat FormatUnionType = "Unstructured Document Format"
@@ -1020,6 +1021,7 @@ const (
 type Format struct {
 	AvroFormat                 *AvroFormat                 `queryParam:"inline"`
 	CSVFormat                  *CSVFormat                  `queryParam:"inline"`
+	ExcelFormat                *ExcelFormat                `queryParam:"inline"`
 	JsonlFormat                *JsonlFormat                `queryParam:"inline"`
 	ParquetFormat              *ParquetFormat              `queryParam:"inline"`
 	UnstructuredDocumentFormat *UnstructuredDocumentFormat `queryParam:"inline"`
@@ -1063,6 +1065,15 @@ func CreateFormatParquetFormat(parquetFormat ParquetFormat) Format {
 	}
 }
 
+func CreateFormatExcelFormat(excelFormat ExcelFormat) Format {
+	typ := FormatUnionTypeExcelFormat
+
+	return Format{
+		ExcelFormat: &excelFormat,
+		Type:        typ,
+	}
+}
+
 func CreateFormatUnstructuredDocumentFormat(unstructuredDocumentFormat UnstructuredDocumentFormat) Format {
 	typ := FormatUnionTypeUnstructuredDocumentFormat
 
@@ -1078,6 +1089,13 @@ func (u *Format) UnmarshalJSON(data []byte) error {
 	if err := utils.UnmarshalJSON(data, &jsonlFormat, "", true, true); err == nil {
 		u.JsonlFormat = &jsonlFormat
 		u.Type = FormatUnionTypeJsonlFormat
+		return nil
+	}
+
+	var excelFormat ExcelFormat = ExcelFormat{}
+	if err := utils.UnmarshalJSON(data, &excelFormat, "", true, true); err == nil {
+		u.ExcelFormat = &excelFormat
+		u.Type = FormatUnionTypeExcelFormat
 		return nil
 	}
 
@@ -1131,6 +1149,10 @@ func (u Format) MarshalJSON() ([]byte, error) {
 
 	if u.UnstructuredDocumentFormat != nil {
 		return utils.MarshalJSON(u.UnstructuredDocumentFormat, "", true)
+	}
+
+	if u.ExcelFormat != nil {
+		return utils.MarshalJSON(u.ExcelFormat, "", true)
 	}
 
 	return nil, errors.New("could not marshal union type Format: all fields are null")

@@ -195,6 +195,7 @@ func (r *SourceAzureBlobStorageResource) Schema(ctx context.Context, req resourc
 											Validators: []validator.Object{
 												objectvalidator.ConflictsWith(path.Expressions{
 													path.MatchRelative().AtParent().AtName("csv_format"),
+													path.MatchRelative().AtParent().AtName("excel_format"),
 													path.MatchRelative().AtParent().AtName("jsonl_format"),
 													path.MatchRelative().AtParent().AtName("parquet_format"),
 													path.MatchRelative().AtParent().AtName("unstructured_document_format"),
@@ -326,6 +327,20 @@ func (r *SourceAzureBlobStorageResource) Schema(ctx context.Context, req resourc
 											Validators: []validator.Object{
 												objectvalidator.ConflictsWith(path.Expressions{
 													path.MatchRelative().AtParent().AtName("avro_format"),
+													path.MatchRelative().AtParent().AtName("excel_format"),
+													path.MatchRelative().AtParent().AtName("jsonl_format"),
+													path.MatchRelative().AtParent().AtName("parquet_format"),
+													path.MatchRelative().AtParent().AtName("unstructured_document_format"),
+												}...),
+											},
+										},
+										"excel_format": schema.SingleNestedAttribute{
+											Optional:   true,
+											Attributes: map[string]schema.Attribute{},
+											Validators: []validator.Object{
+												objectvalidator.ConflictsWith(path.Expressions{
+													path.MatchRelative().AtParent().AtName("avro_format"),
+													path.MatchRelative().AtParent().AtName("csv_format"),
 													path.MatchRelative().AtParent().AtName("jsonl_format"),
 													path.MatchRelative().AtParent().AtName("parquet_format"),
 													path.MatchRelative().AtParent().AtName("unstructured_document_format"),
@@ -333,11 +348,13 @@ func (r *SourceAzureBlobStorageResource) Schema(ctx context.Context, req resourc
 											},
 										},
 										"jsonl_format": schema.SingleNestedAttribute{
-											Optional: true,
+											Optional:   true,
+											Attributes: map[string]schema.Attribute{},
 											Validators: []validator.Object{
 												objectvalidator.ConflictsWith(path.Expressions{
 													path.MatchRelative().AtParent().AtName("avro_format"),
 													path.MatchRelative().AtParent().AtName("csv_format"),
+													path.MatchRelative().AtParent().AtName("excel_format"),
 													path.MatchRelative().AtParent().AtName("parquet_format"),
 													path.MatchRelative().AtParent().AtName("unstructured_document_format"),
 												}...),
@@ -357,6 +374,7 @@ func (r *SourceAzureBlobStorageResource) Schema(ctx context.Context, req resourc
 												objectvalidator.ConflictsWith(path.Expressions{
 													path.MatchRelative().AtParent().AtName("avro_format"),
 													path.MatchRelative().AtParent().AtName("csv_format"),
+													path.MatchRelative().AtParent().AtName("excel_format"),
 													path.MatchRelative().AtParent().AtName("jsonl_format"),
 													path.MatchRelative().AtParent().AtName("unstructured_document_format"),
 												}...),
@@ -401,6 +419,7 @@ func (r *SourceAzureBlobStorageResource) Schema(ctx context.Context, req resourc
 												objectvalidator.ConflictsWith(path.Expressions{
 													path.MatchRelative().AtParent().AtName("avro_format"),
 													path.MatchRelative().AtParent().AtName("csv_format"),
+													path.MatchRelative().AtParent().AtName("excel_format"),
 													path.MatchRelative().AtParent().AtName("jsonl_format"),
 													path.MatchRelative().AtParent().AtName("parquet_format"),
 												}...),

@@ -575,6 +575,48 @@ func (o *SourceAzureBlobStorageUpdateJsonlFormat) GetFiletype() *SourceAzureBlob
 	return SourceAzureBlobStorageUpdateSchemasStreamsFiletypeJsonl.ToPointer()
 }
 
+type SourceAzureBlobStorageUpdateSchemasStreamsFormatFormat6Filetype string
+
+const (
+	SourceAzureBlobStorageUpdateSchemasStreamsFormatFormat6FiletypeExcel SourceAzureBlobStorageUpdateSchemasStreamsFormatFormat6Filetype = "excel"
+)
+
+func (e SourceAzureBlobStorageUpdateSchemasStreamsFormatFormat6Filetype) ToPointer() *SourceAzureBlobStorageUpdateSchemasStreamsFormatFormat6Filetype {
+	return &e
+}
+func (e *SourceAzureBlobStorageUpdateSchemasStreamsFormatFormat6Filetype) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "excel":
+		*e = SourceAzureBlobStorageUpdateSchemasStreamsFormatFormat6Filetype(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for SourceAzureBlobStorageUpdateSchemasStreamsFormatFormat6Filetype: %v", v)
+	}
+}
+
+type SourceAzureBlobStorageUpdateExcelFormat struct {
+	filetype *SourceAzureBlobStorageUpdateSchemasStreamsFormatFormat6Filetype `const:"excel" json:"filetype"`
+}
+
+func (s SourceAzureBlobStorageUpdateExcelFormat) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(s, "", false)
+}
+
+func (s *SourceAzureBlobStorageUpdateExcelFormat) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &s, "", false, true); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (o *SourceAzureBlobStorageUpdateExcelFormat) GetFiletype() *SourceAzureBlobStorageUpdateSchemasStreamsFormatFormat6Filetype {
+	return SourceAzureBlobStorageUpdateSchemasStreamsFormatFormat6FiletypeExcel.ToPointer()
+}
+
 type SourceAzureBlobStorageUpdateSchemasFiletype string
 
 const (
@@ -1011,6 +1053,7 @@ type SourceAzureBlobStorageUpdateFormatType string
 const (
 	SourceAzureBlobStorageUpdateFormatTypeSourceAzureBlobStorageUpdateAvroFormat                 SourceAzureBlobStorageUpdateFormatType = "source-azure-blob-storage-update_Avro Format"
 	SourceAzureBlobStorageUpdateFormatTypeSourceAzureBlobStorageUpdateCSVFormat                  SourceAzureBlobStorageUpdateFormatType = "source-azure-blob-storage-update_CSV Format"
+	SourceAzureBlobStorageUpdateFormatTypeSourceAzureBlobStorageUpdateExcelFormat                SourceAzureBlobStorageUpdateFormatType = "source-azure-blob-storage-update_Excel Format"
 	SourceAzureBlobStorageUpdateFormatTypeSourceAzureBlobStorageUpdateJsonlFormat                SourceAzureBlobStorageUpdateFormatType = "source-azure-blob-storage-update_Jsonl Format"
 	SourceAzureBlobStorageUpdateFormatTypeSourceAzureBlobStorageUpdateParquetFormat              SourceAzureBlobStorageUpdateFormatType = "source-azure-blob-storage-update_Parquet Format"
 	SourceAzureBlobStorageUpdateFormatTypeSourceAzureBlobStorageUpdateUnstructuredDocumentFormat SourceAzureBlobStorageUpdateFormatType = "source-azure-blob-storage-update_Unstructured Document Format"
@@ -1020,6 +1063,7 @@ const (
 type SourceAzureBlobStorageUpdateFormat struct {
 	SourceAzureBlobStorageUpdateAvroFormat                 *SourceAzureBlobStorageUpdateAvroFormat                 `queryParam:"inline"`
 	SourceAzureBlobStorageUpdateCSVFormat                  *SourceAzureBlobStorageUpdateCSVFormat                  `queryParam:"inline"`
+	SourceAzureBlobStorageUpdateExcelFormat                *SourceAzureBlobStorageUpdateExcelFormat                `queryParam:"inline"`
 	SourceAzureBlobStorageUpdateJsonlFormat                *SourceAzureBlobStorageUpdateJsonlFormat                `queryParam:"inline"`
 	SourceAzureBlobStorageUpdateParquetFormat              *SourceAzureBlobStorageUpdateParquetFormat              `queryParam:"inline"`
 	SourceAzureBlobStorageUpdateUnstructuredDocumentFormat *SourceAzureBlobStorageUpdateUnstructuredDocumentFormat `queryParam:"inline"`
@@ -1063,6 +1107,15 @@ func CreateSourceAzureBlobStorageUpdateFormatSourceAzureBlobStorageUpdateParquet
 	}
 }
 
+func CreateSourceAzureBlobStorageUpdateFormatSourceAzureBlobStorageUpdateExcelFormat(sourceAzureBlobStorageUpdateExcelFormat SourceAzureBlobStorageUpdateExcelFormat) SourceAzureBlobStorageUpdateFormat {
+	typ := SourceAzureBlobStorageUpdateFormatTypeSourceAzureBlobStorageUpdateExcelFormat
+
+	return SourceAzureBlobStorageUpdateFormat{
+		SourceAzureBlobStorageUpdateExcelFormat: &sourceAzureBlobStorageUpdateExcelFormat,
+		Type:                                    typ,
+	}
+}
+
 func CreateSourceAzureBlobStorageUpdateFormatSourceAzureBlobStorageUpdateUnstructuredDocumentFormat(sourceAzureBlobStorageUpdateUnstructuredDocumentFormat SourceAzureBlobStorageUpdateUnstructuredDocumentFormat) SourceAzureBlobStorageUpdateFormat {
 	typ := SourceAzureBlobStorageUpdateFormatTypeSourceAzureBlobStorageUpdateUnstructuredDocumentFormat
 
@@ -1078,6 +1131,13 @@ func (u *SourceAzureBlobStorageUpdateFormat) UnmarshalJSON(data []byte) error {
 	if err := utils.UnmarshalJSON(data, &sourceAzureBlobStorageUpdateJsonlFormat, "", true, true); err == nil {
 		u.SourceAzureBlobStorageUpdateJsonlFormat = &sourceAzureBlobStorageUpdateJsonlFormat
 		u.Type = SourceAzureBlobStorageUpdateFormatTypeSourceAzureBlobStorageUpdateJsonlFormat
+		return nil
+	}
+
+	var sourceAzureBlobStorageUpdateExcelFormat SourceAzureBlobStorageUpdateExcelFormat = SourceAzureBlobStorageUpdateExcelFormat{}
+	if err := utils.UnmarshalJSON(data, &sourceAzureBlobStorageUpdateExcelFormat, "", true, true); err == nil {
+		u.SourceAzureBlobStorageUpdateExcelFormat = &sourceAzureBlobStorageUpdateExcelFormat
+		u.Type = SourceAzureBlobStorageUpdateFormatTypeSourceAzureBlobStorageUpdateExcelFormat
 		return nil
 	}
 
@@ -1131,6 +1191,10 @@ func (u SourceAzureBlobStorageUpdateFormat) MarshalJSON() ([]byte, error) {
 
 	if u.SourceAzureBlobStorageUpdateUnstructuredDocumentFormat != nil {
 		return utils.MarshalJSON(u.SourceAzureBlobStorageUpdateUnstructuredDocumentFormat, "", true)
+	}
+
+	if u.SourceAzureBlobStorageUpdateExcelFormat != nil {
+		return utils.MarshalJSON(u.SourceAzureBlobStorageUpdateExcelFormat, "", true)
 	}
 
 	return nil, errors.New("could not marshal union type SourceAzureBlobStorageUpdateFormat: all fields are null")

@@ -254,6 +254,15 @@ func (r *SourceAzureBlobStorageResourceModel) ToSharedSourceAzureBlobStorageCrea
 				CSVFormat: csvFormat,
 			}
 		}
+		var excelFormat *shared.ExcelFormat
+		if streamsItem.Format.ExcelFormat != nil {
+			excelFormat = &shared.ExcelFormat{}
+		}
+		if excelFormat != nil {
+			format = shared.Format{
+				ExcelFormat: excelFormat,
+			}
+		}
 		var jsonlFormat *shared.JsonlFormat
 		if streamsItem.Format.JsonlFormat != nil {
 			jsonlFormat = &shared.JsonlFormat{}
@@ -676,6 +685,15 @@ func (r *SourceAzureBlobStorageResourceModel) ToSharedSourceAzureBlobStoragePutR
 		if sourceAzureBlobStorageUpdateJsonlFormat != nil {
 			format = shared.SourceAzureBlobStorageUpdateFormat{
 				SourceAzureBlobStorageUpdateJsonlFormat: sourceAzureBlobStorageUpdateJsonlFormat,
+			}
+		}
+		var sourceAzureBlobStorageUpdateExcelFormat *shared.SourceAzureBlobStorageUpdateExcelFormat
+		if streamsItem.Format.ExcelFormat != nil {
+			sourceAzureBlobStorageUpdateExcelFormat = &shared.SourceAzureBlobStorageUpdateExcelFormat{}
+		}
+		if sourceAzureBlobStorageUpdateExcelFormat != nil {
+			format = shared.SourceAzureBlobStorageUpdateFormat{
+				SourceAzureBlobStorageUpdateExcelFormat: sourceAzureBlobStorageUpdateExcelFormat,
 			}
 		}
 		var sourceAzureBlobStorageUpdateParquetFormat *shared.SourceAzureBlobStorageUpdateParquetFormat
